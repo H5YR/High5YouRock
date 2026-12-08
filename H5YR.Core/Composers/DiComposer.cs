@@ -29,6 +29,8 @@ namespace H5YR.Core.Composers
             });
 
             builder.Services.AddSingleton<IMastodonService, MastodonService>();
+            builder.Services.AddSingleton<IBlueskyService, BlueskyService>();
+            builder.Services.Configure<BlueskySettings>(builder.Config.GetSection("BlueskySettings"));
             builder.Services.AddSingleton<IPostCounterStore, PostCounterStore>();
             builder.Services.Configure<APISettings>(builder.Config.GetSection("APISettings"));
             builder.Services.AddSingleton<HomeSettingsService>();
@@ -38,6 +40,7 @@ namespace H5YR.Core.Composers
 
             // Widget H5YR services
             builder.Services.AddSingleton<IWidgetH5yrStore, WidgetH5yrStore>();
+            builder.Services.AddSingleton<IPageMetadataService, PageMetadataService>();
             builder.Services.AddSingleton<IWidgetH5yrService, WidgetH5yrService>();
             builder.Services.AddSingleton<IWidgetJwtService, WidgetJwtService>();
             builder.Services.Configure<WidgetSettings>(builder.Config.GetSection("WidgetSettings"));
